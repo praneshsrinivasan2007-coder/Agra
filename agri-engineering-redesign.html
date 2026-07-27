@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dept. of Agricultural Engineering — RVSIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --soil:#FFFFFF;
+    --soil-2:#F6F3EA;
+    --cream:#1C2620;
+    --cream-dim:#5B6058;
+    --wheat:#C9A02A;
+    --wheat-2:#8C6B12;
+    --clay:#A6512D;
+    --sage:#4F6B47;
+    --line: rgba(28,38,32,0.14);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--soil);
+    color:var(--cream);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    line-height:1.05;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--wheat-2);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px; background:var(--wheat-2);
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.88);
+    box-shadow:0 1px 0 rgba(28,38,32,0.05);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 20px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-mark{
+    width:36px; height:36px; border-radius:50%;
+    border:1.5px solid var(--wheat);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; color:var(--wheat-2); font-size:1.1rem;
+    flex-shrink:0;
+  }
+  .brand-text{ line-height:1.15; }
+  .brand-text .t1{ font-size:0.95rem; font-weight:600; font-family:'Fraunces',serif;}
+  .brand-text .t2{ font-size:0.68rem; color:var(--cream-dim); letter-spacing:0.03em;}
+  .nav-actions{ display:flex; align-items:center; gap:10px; }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:10px 18px;
+    border-radius:var(--radius);
+    font-size:0.85rem; font-weight:600;
+    border:1px solid transparent;
+    cursor:pointer;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--wheat); color:#1a1206; }
+  .btn-primary:active{ background:var(--wheat-2); }
+  .btn-ghost{ border-color:var(--line); color:var(--cream); background:transparent; }
+  .icon-btn{
+    width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); background:transparent; color:var(--cream);
+    flex-shrink:0;
+  }
+  .menu-toggle{
+    width:38px; height:38px; border:1px solid var(--line); border-radius:50%;
+    background:transparent; color:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+  }
+  nav.desktop-links{ display:none; }
+
+  /* mobile drawer */
+  .drawer{
+    position:fixed; inset:0 0 0 auto; width:80%; max-width:320px;
+    background:var(--soil-2);
+    transform:translateX(100%);
+    transition:transform .3s ease;
+    z-index:60;
+    padding:22px 20px;
+    border-left:1px solid var(--line);
+    overflow-y:auto;
+  }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-scrim{
+    position:fixed; inset:0; background:rgba(10,15,11,0.55);
+    opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:55;
+  }
+  .drawer-scrim.open{ opacity:1; pointer-events:auto; }
+  .drawer a{
+    display:block; padding:14px 4px; border-bottom:1px solid var(--line);
+    font-size:1rem; text-decoration:none;
+  }
+  .drawer-close{ float:right; background:none; border:none; color:var(--cream); font-size:1.4rem; }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:56px 20px 40px;
+    background:
+      radial-gradient(circle at 15% -10%, rgba(201,160,42,0.14), transparent 55%),
+      var(--soil);
+    overflow:hidden;
+  }
+  .furrows{
+    position:absolute; inset:0; z-index:0; opacity:0.5;
+  }
+  .furrows svg{ width:100%; height:100%; }
+  .hero-inner{ position:relative; z-index:1; }
+  .hero h1{
+    font-size:2.5rem;
+    margin-top:16px;
+    color:var(--cream);
+  }
+  .hero h1 em{ font-style:normal; color:var(--wheat-2); }
+  .hero p.lede{
+    margin-top:16px; font-size:1rem; line-height:1.6; color:var(--cream-dim);
+    max-width:46ch;
+  }
+  .hero-ctas{ display:flex; flex-direction:column; gap:10px; margin-top:24px; }
+  .hero-ctas .btn{ width:100%; padding:14px 18px; }
+
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(2,1fr);
+    gap:1px; background:var(--line);
+    margin-top:36px; border:1px solid var(--line);
+    border-radius:var(--radius); overflow:hidden;
+  }
+  .stat{ background:var(--soil); padding:18px 14px; }
+  .stat .num{
+    font-family:'Fraunces',serif; font-size:1.9rem; color:var(--wheat-2);
+  }
+  .stat .lbl{ font-size:0.72rem; color:var(--cream-dim); margin-top:4px; }
+
+  /* ===== SECTION GENERIC ===== */
+  section{ padding:56px 0; border-bottom:1px solid var(--line); }
+  section h2{ font-size:1.7rem; margin-top:12px; color:var(--cream); }
+  section > .wrap > p.section-intro{
+    color:var(--cream-dim); margin-top:12px; max-width:52ch; line-height:1.6; font-size:0.95rem;
+  }
+
+  /* about cards */
+  .pillar-grid{ display:grid; gap:14px; margin-top:28px; }
+  .pillar{
+    background:var(--soil-2); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px;
+  }
+  .pillar .tag{ font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--sage); letter-spacing:0.1em;}
+  .pillar h3{ font-size:1.05rem; margin-top:8px; }
+  .pillar p{ font-size:0.88rem; color:var(--cream-dim); line-height:1.55; margin-top:8px;}
+
+  /* timeline */
+  .timeline{ margin-top:32px; border-left:2px solid var(--line); padding-left:20px; display:flex; flex-direction:column; gap:22px;}
+  .tl-item{ position:relative; }
+  .tl-item::before{
+    content:""; position:absolute; left:-25px; top:4px; width:9px; height:9px; border-radius:50%;
+    background:var(--wheat-2);
+  }
+  .tl-year{ font-family:'IBM Plex Mono',monospace; color:var(--wheat-2); font-size:0.85rem;}
+  .tl-item h4{ font-size:1rem; margin-top:4px;}
+  .tl-item p{ font-size:0.85rem; color:var(--cream-dim); margin-top:4px; line-height:1.5;}
+
+  /* faculty */
+  .fac-grid{ display:grid; gap:14px; margin-top:28px; }
+  .fac-card{ background:var(--soil-2); border:1px solid var(--line); border-radius:var(--radius); padding:18px; display:flex; gap:14px; }
+  .fac-avatar{
+    width:52px; height:52px; border-radius:50%; background:var(--soil); border:1px solid var(--wheat);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; color:var(--wheat-2);
+    flex-shrink:0; font-size:1rem;
+  }
+  .fac-card h3{ font-size:1rem; }
+  .fac-card .role{ color:var(--wheat-2); font-size:0.78rem; margin-top:2px;}
+  .fac-card .qual{ color:var(--cream-dim); font-size:0.8rem; margin-top:6px; line-height:1.4;}
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chip{ font-size:0.68rem; border:1px solid var(--line); padding:4px 9px; border-radius:20px; color:var(--cream-dim);}
+
+  /* labs */
+  .lab-list{ margin-top:28px; display:flex; flex-direction:column; gap:12px; }
+  .lab-card{ background:var(--soil-2); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+  .lab-num{ font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--clay); }
+  .lab-card h3{ font-size:1.05rem; margin-top:6px; }
+  .lab-card p{ font-size:0.87rem; color:var(--cream-dim); margin-top:8px; line-height:1.5;}
+
+  /* student corner tabs */
+  .tabs{ display:flex; gap:8px; margin-top:24px; overflow-x:auto; padding-bottom:4px; }
+  .tab-btn{
+    flex-shrink:0; border:1px solid var(--line); background:transparent; color:var(--cream-dim);
+    padding:9px 16px; border-radius:20px; font-size:0.82rem; cursor:pointer;
+  }
+  .tab-btn.active{ background:var(--wheat); color:#1a1206; border-color:var(--wheat); font-weight:600;}
+  .doc-list{ display:none; flex-direction:column; gap:10px; margin-top:18px; }
+  .doc-list.active{ display:flex; }
+  .doc-row{
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--soil-2); border:1px solid var(--line); border-radius:var(--radius); padding:14px;
+  }
+  .doc-row .name{ font-size:0.88rem; }
+  .doc-row .meta{ font-size:0.72rem; color:var(--cream-dim); margin-top:3px;}
+  .doc-row .dl{ color:var(--wheat-2); font-size:0.78rem; flex-shrink:0; margin-left:10px; }
+  .portal-cta{
+    display:grid; gap:10px; margin-top:26px;
+  }
+  .portal-card{
+    background:linear-gradient(135deg, var(--soil-2), var(--soil));
+    border:1px solid var(--wheat); border-radius:var(--radius); padding:18px;
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+  }
+  .portal-card h4{ font-size:0.95rem; }
+  .portal-card p{ font-size:0.76rem; color:var(--cream-dim); margin-top:2px;}
+
+  /* research */
+  .research-timeline{ margin-top:28px; display:flex; flex-direction:column; gap:16px;}
+  .res-item{ border-left:2px solid var(--sage); padding-left:16px; }
+  .res-item .yr{ font-family:'IBM Plex Mono',monospace; color:var(--sage); font-size:0.78rem;}
+  .res-item h4{ font-size:0.95rem; margin-top:4px; }
+  .res-item p{ font-size:0.8rem; color:var(--cream-dim); margin-top:3px;}
+  .innov-grid{ display:grid; gap:12px; margin-top:24px;}
+  .innov-card{ background:var(--soil-2); border:1px solid var(--line); border-radius:var(--radius); padding:16px;}
+  .innov-badge{ font-size:0.65rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--clay); font-family:'IBM Plex Mono',monospace;}
+  .innov-card h4{ font-size:0.92rem; margin-top:6px;}
+  .innov-card p{ font-size:0.8rem; color:var(--cream-dim); margin-top:6px; line-height:1.4;}
+
+  /* placement */
+  .place-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:28px;}
+  .place-stats .stat{ padding:22px 14px; }
+  .recruiters{ display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+  .recruiter{ font-size:0.8rem; border:1px solid var(--line); padding:8px 14px; border-radius:20px; color:var(--cream-dim);}
+  .quote-scroller{ display:flex; gap:14px; overflow-x:auto; margin-top:26px; padding-bottom:6px; scroll-snap-type:x mandatory;}
+  .quote-card{
+    scroll-snap-align:start; flex:0 0 82%; background:var(--soil-2); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px;
+  }
+  .quote-card p{ font-size:0.86rem; line-height:1.55; font-style:italic; color:var(--cream);}
+  .quote-card .who{ margin-top:12px; font-size:0.78rem; color:var(--wheat-2);}
+
+  /* gallery */
+  .gal-filter{ display:flex; gap:8px; margin-top:24px; overflow-x:auto;}
+  .gal-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:18px;}
+  .gal-tile{
+    aspect-ratio:1; border-radius:var(--radius); background:var(--soil-2); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; text-align:center; padding:10px;
+    font-size:0.75rem; color:var(--cream-dim);
+  }
+
+  /* news */
+  .notice-list{ margin-top:26px; display:flex; flex-direction:column; gap:12px;}
+  .notice-row{ display:flex; gap:14px; background:var(--soil-2); border:1px solid var(--line); border-radius:var(--radius); padding:14px;}
+  .date-block{ text-align:center; flex-shrink:0; width:44px;}
+  .date-block .d{ font-family:'Fraunces',serif; font-size:1.2rem; color:var(--wheat-2); line-height:1;}
+  .date-block .m{ font-size:0.65rem; color:var(--cream-dim); text-transform:uppercase;}
+  .notice-row h4{ font-size:0.9rem; }
+  .notice-row p{ font-size:0.78rem; color:var(--cream-dim); margin-top:4px; line-height:1.4;}
+  .notice-tag{ font-size:0.62rem; color:var(--clay); text-transform:uppercase; letter-spacing:0.06em; margin-top:6px; font-family:'IBM Plex Mono',monospace;}
+
+  /* contact */
+  .form-field{ margin-top:14px; }
+  .form-field label{ font-size:0.78rem; color:var(--cream-dim); display:block; margin-bottom:6px;}
+  .form-field input, .form-field textarea{
+    width:100%; background:var(--soil-2); border:1px solid var(--line); border-radius:var(--radius);
+    color:var(--cream); padding:12px 14px; font-family:inherit; font-size:0.9rem;
+  }
+  .form-field textarea{ min-height:100px; resize:vertical; }
+  .contact-info{ margin-top:32px; display:flex; flex-direction:column; gap:14px;}
+  .contact-info .row{ display:flex; gap:12px; align-items:flex-start;}
+  .contact-info .label{ font-size:0.72rem; color:var(--sage); text-transform:uppercase; letter-spacing:0.06em;}
+  .contact-info .val{ font-size:0.9rem; margin-top:2px;}
+
+  footer{ padding:40px 0 100px; background:var(--soil-2); }
+  footer .cols{ display:grid; gap:26px; }
+  footer h5{ font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--wheat-2); margin-bottom:12px;}
+  footer a{ display:block; font-size:0.85rem; color:var(--cream-dim); text-decoration:none; margin-bottom:8px;}
+  footer .bottom{ margin-top:30px; border-top:1px solid var(--line); padding-top:18px; font-size:0.75rem; color:var(--cream-dim);}
+
+  /* floating actions - fixed, non-overlapping */
+  .fab-stack{
+    position:fixed; right:16px; bottom:16px; z-index:70;
+    display:flex; flex-direction:column; gap:10px; align-items:flex-end;
+  }
+  .fab{
+    width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35); border:none; font-size:1.2rem; cursor:pointer;
+  }
+  .fab-chat{ background:var(--wheat); color:#1a1206; }
+  .fab-wa{ background:#2fb057; color:#fff; width:46px; height:46px; }
+
+  /* auth modal */
+  .auth-scrim{
+    position:fixed; inset:0; background:rgba(28,38,32,0.45); z-index:90;
+    opacity:0; pointer-events:none; transition:opacity .25s ease;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .auth-scrim.open{ opacity:1; pointer-events:auto; }
+  .auth-modal{
+    background:var(--soil); width:100%; max-width:420px; border-radius:12px 12px 0 0;
+    padding:24px 20px 28px; transform:translateY(100%); transition:transform .28s ease;
+    border:1px solid var(--line); border-bottom:none;
+  }
+  .auth-scrim.open .auth-modal{ transform:translateY(0); }
+  @media (min-width:640px){
+    .auth-scrim{ align-items:center; }
+    .auth-modal{ border-radius:12px; border-bottom:1px solid var(--line); }
+  }
+  .auth-modal .head-row{ display:flex; justify-content:space-between; align-items:center; }
+  .auth-modal h3{ font-size:1.15rem; }
+  .auth-modal .close-x{ background:none; border:none; font-size:1.4rem; color:var(--cream-dim); cursor:pointer; }
+  .auth-error{ font-size:0.8rem; color:var(--clay); margin-top:10px; min-height:1em; }
+  .auth-switch{ font-size:0.82rem; color:var(--cream-dim); margin-top:16px; text-align:center; }
+  .auth-switch button{ background:none; border:none; color:var(--wheat-2); font-weight:600; cursor:pointer; padding:0; font-size:inherit; }
+  .form-status{ font-size:0.82rem; margin-top:12px; min-height:1em; }
+  .form-status.ok{ color:var(--sage); }
+  .form-status.err{ color:var(--clay); }
+  .user-chip{ display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--cream-dim); }
+  .user-chip .dot{ width:8px; height:8px; border-radius:50%; background:var(--sage); flex-shrink:0; }
+
+  @media (min-width:820px){
+    .menu-toggle{ display:none; }
+    nav.desktop-links{ display:flex; gap:22px; font-size:0.85rem; }
+    nav.desktop-links a{ text-decoration:none; color:var(--cream-dim); }
+    nav.desktop-links a:hover{ color:var(--cream); }
+    .hero{ padding:88px 20px 64px; }
+    .hero-inner{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;}
+    .hero h1{ font-size:3.6rem; }
+    .hero-ctas{ flex-direction:row; flex-wrap:wrap; }
+    .hero-ctas .btn{ width:auto; }
+    .stat-strip{ grid-template-columns:repeat(4,1fr); margin-top:0; }
+    .pillar-grid{ grid-template-columns:repeat(3,1fr); }
+    .fac-grid{ grid-template-columns:repeat(2,1fr); }
+    .lab-list{ display:grid; grid-template-columns:repeat(2,1fr); }
+    .place-stats{ grid-template-columns:repeat(4,1fr); }
+    .gal-grid{ grid-template-columns:repeat(3,1fr); }
+    footer .cols{ grid-template-columns:2fr 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-row wrap">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div class="brand-text">
+        <div class="t1">RVSIT</div>
+        <div class="t2">Agricultural Engineering</div>
+      </div>
+    </div>
+    <nav class="desktop-links">
+      <a href="#about">About</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#labs">Labs</a>
+      <a href="#student">Student Corner</a>
+      <a href="#research">Research</a>
+      <a href="#placement">Placement</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" id="authBtn" style="padding:9px 16px; font-size:0.8rem;">Sign In</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-scrim" id="scrim"></div>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button>
+  <div style="clear:both; height:20px"></div>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#faculty">Faculty</a>
+  <a href="#labs">Laboratories</a>
+  <a href="#student">Student Corner</a>
+  <a href="#research">Research</a>
+  <a href="#placement">Placement</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#news">News</a>
+  <a href="#contact">Contact</a>
+  <div style="margin-top:20px;">
+    <button class="btn btn-primary" id="authBtnDrawer" style="width:100%; display:flex; justify-content:center;">Sign In →</button>
+  </div>
+</div>
+
+<div class="auth-scrim" id="authScrim">
+  <div class="auth-modal">
+    <div class="head-row">
+      <h3 id="authTitle">Student Sign In</h3>
+      <button class="close-x" id="authClose" aria-label="Close">×</button>
+    </div>
+    <div class="form-field"><label>Email</label><input type="email" id="authEmail" placeholder="you@rvsit.ac.in"></div>
+    <div class="form-field"><label>Password</label><input type="password" id="authPassword" placeholder="••••••••"></div>
+    <div class="auth-error" id="authError"></div>
+    <button class="btn btn-primary" id="authSubmit" style="width:100%; margin-top:6px; padding:13px;">Sign in</button>
+    <div class="auth-switch" id="authSwitch">New here? <button id="authModeToggle">Create an account</button></div>
+    <div style="margin-top:14px; text-align:center;">
+      <button class="btn btn-ghost" id="authSignOut" style="display:none; width:100%; padding:12px;">Sign out</button>
+    </div>
+  </div>
+</div>
+
+<section class="hero" id="home">
+  <div class="furrows" aria-hidden="true">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+      <path d="M-20 260 Q 100 240 220 260 T 440 250" stroke="#C9A02A" stroke-width="1" fill="none" opacity="0.35"/>
+      <path d="M-20 210 Q 100 190 220 210 T 440 200" stroke="#C9A02A" stroke-width="1" fill="none" opacity="0.25"/>
+      <path d="M-20 160 Q 100 145 220 160 T 440 150" stroke="#7C9473" stroke-width="1" fill="none" opacity="0.25"/>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">RVS Institute of Technology · AICTE approved</div>
+      <h1>Engineering the fields that <em>feed tomorrow.</em></h1>
+      <p class="lede">The Department of Agricultural Engineering trains engineers who mechanise, automate, and sustain Tamil Nadu's farms — from precision sowing to post-harvest technology.</p>
+      <div class="hero-ctas">
+        <a href="#about" class="btn btn-primary">Explore the department →</a>
+        <a href="#faculty" class="btn btn-ghost">Meet the faculty</a>
+      </div>
+    </div>
+    <div class="stat-strip">
+      <div class="stat"><div class="num">06</div><div class="lbl">Specialised laboratories</div></div>
+      <div class="stat"><div class="num">04</div><div class="lbl">Faculty members</div></div>
+      <div class="stat"><div class="num">92%</div><div class="lbl">Placement rate</div></div>
+      <div class="stat"><div class="num">2025</div><div class="lbl">Founding intake</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">About the department</div>
+    <h2>Built on soil science, run on engineering rigour.</h2>
+    <p class="section-intro">Since our founding batch in 2025, the department has paired classical agricultural know-how with modern mechanical, electrical, and computational engineering.</p>
+    <div class="pillar-grid">
+      <div class="pillar"><div class="tag">VISION</div><h3>Where we're headed</h3><p>A centre of excellence producing agricultural engineers who advance sustainable, mechanised, technology-driven farming for rural prosperity.</p></div>
+      <div class="pillar"><div class="tag">MISSION</div><h3>How we get there</h3><p>Rigorous, hands-on engineering education; applied research relevant to regional agriculture; strong industry and farmer partnerships.</p></div>
+      <div class="pillar"><div class="tag">VALUES</div><h3>What guides us</h3><p>Field-first learning, ethical practice, respect for farming communities, and solutions that scale down to small and marginal farms.</p></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-year">2025</div><h4>Department established</h4><p>Founding batch admitted; core labs for farm machinery and soil mechanics commissioned.</p></div>
+      <div class="tl-item"><div class="tl-year">2026</div><h4>Precision farming lab launched</h4><p>Sensor, drone, and GIS-based facility added with regional agri-tech partners.</p></div>
+      <div class="tl-item"><div class="tl-year">2027</div><h4>Industry MoUs signed</h4><p>Agreements with farm equipment manufacturers and agri-processing units for internships.</p></div>
+      <div class="tl-item"><div class="tl-year">2029</div><h4>First graduating batch</h4><p>The founding cohort enters placements, higher studies, and agri-entrepreneurship.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faculty">
+  <div class="wrap">
+    <div class="eyebrow">Faculty</div>
+    <h2>Teachers who've stood in the field, not just the classroom.</h2>
+    <p class="section-intro">Doctoral research paired with practical extension work across Tamil Nadu's farming districts.</p>
+    <div class="fac-grid">
+      <div class="fac-card"><div class="fac-avatar">SK</div><div><h3>Dr. S. Karthikeyan</h3><div class="role">Professor & Head of Department</div><div class="qual">Ph.D. Farm Machinery, M.E. Agricultural Engineering</div><div class="chips"><span class="chip">Farm mechanisation</span><span class="chip">Tillage dynamics</span></div></div></div>
+      <div class="fac-card"><div class="fac-avatar">RM</div><div><h3>Dr. R. Meenakshi</h3><div class="role">Associate Professor</div><div class="qual">Ph.D. Soil & Water Conservation Engineering</div><div class="chips"><span class="chip">Irrigation systems</span><span class="chip">Watershed modelling</span></div></div></div>
+      <div class="fac-card"><div class="fac-avatar">PV</div><div><h3>Er. P. Vignesh</h3><div class="role">Assistant Professor</div><div class="qual">M.E. Renewable Energy Engineering</div><div class="chips"><span class="chip">Solar irrigation</span><span class="chip">Farm automation</span></div></div></div>
+      <div class="fac-card"><div class="fac-avatar">AJ</div><div><h3>Dr. A. Janani</h3><div class="role">Assistant Professor</div><div class="qual">Ph.D. Post-Harvest Technology</div><div class="chips"><span class="chip">Food processing</span><span class="chip">Cold chain logistics</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="labs">
+  <div class="wrap">
+    <div class="eyebrow">Laboratories</div>
+    <h2>Six labs, one shared purpose: get the engineering into the field.</h2>
+    <div class="lab-list">
+      <div class="lab-card"><div class="lab-num">Lab 01</div><h3>Farm Machinery Laboratory</h3><p>Tractors, tillage implements, and PTO test rigs for hands-on machinery design and evaluation.</p></div>
+      <div class="lab-card"><div class="lab-num">Lab 02</div><h3>Soil & Water Conservation Lab</h3><p>Soil physics, infiltration studies, and micro-irrigation design for watershed planning.</p></div>
+      <div class="lab-card"><div class="lab-num">Lab 03</div><h3>Precision Farming Lab</h3><p>Drones, GNSS, GIS mapping, and IoT soil sensors for data-driven crop management.</p></div>
+      <div class="lab-card"><div class="lab-num">Lab 04</div><h3>Renewable Energy Laboratory</h3><p>Solar pumping, biogas, and hybrid energy systems for off-grid farm applications.</p></div>
+      <div class="lab-card"><div class="lab-num">Lab 05</div><h3>Post-Harvest Technology Lab</h3><p>Grain drying, storage, and food-processing pilot equipment to cut post-harvest losses.</p></div>
+      <div class="lab-card"><div class="lab-num">Lab 06</div><h3>CAD & Simulation Lab</h3><p>Modelling farm structures and machine components with industry CAD and simulation tools.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="student">
+  <div class="wrap">
+    <div class="eyebrow">Student corner</div>
+    <h2>Everything a student needs, in one place.</h2>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="notes">Notes</button>
+      <button class="tab-btn" data-tab="syllabus">Syllabus</button>
+      <button class="tab-btn" data-tab="papers">Question Papers</button>
+      <button class="tab-btn" data-tab="timetable">Timetable</button>
+    </div>
+    <div class="doc-list active" id="notes">
+      <div class="doc-row"><div><div class="name">Farm Power & Machinery — Unit 1–5</div><div class="meta">PDF · 4.2 MB · Sem V</div></div><div class="dl">Download ↓</div></div>
+      <div class="doc-row"><div><div class="name">Soil & Water Conservation Engg.</div><div class="meta">PDF · 3.6 MB · Sem IV</div></div><div class="dl">Download ↓</div></div>
+      <div class="doc-row"><div><div class="name">Renewable Energy Systems</div><div class="meta">PDF · 2.9 MB · Sem VI</div></div><div class="dl">Download ↓</div></div>
+    </div>
+    <div class="doc-list" id="syllabus">
+      <div class="doc-row"><div><div class="name">R2023 Full Curriculum</div><div class="meta">PDF · 1.1 MB · All semesters</div></div><div class="dl">Download ↓</div></div>
+      <div class="doc-row"><div><div class="name">Elective Basket — Agri-Tech</div><div class="meta">PDF · 640 KB · Sem VII–VIII</div></div><div class="dl">Download ↓</div></div>
+    </div>
+    <div class="doc-list" id="papers">
+      <div class="doc-row"><div><div class="name">Farm Machinery — End Sem 2025</div><div class="meta">PDF · 320 KB · Sem V</div></div><div class="dl">Download ↓</div></div>
+      <div class="doc-row"><div><div class="name">Irrigation Engg. — Model Exam</div><div class="meta">PDF · 280 KB · Sem IV</div></div><div class="dl">Download ↓</div></div>
+    </div>
+    <div class="doc-list" id="timetable">
+      <div class="doc-row"><div><div class="name">Semester V Timetable</div><div class="meta">Updated Jul 2026</div></div><div class="dl">Download ↓</div></div>
+      <div class="doc-row"><div><div class="name">Exam Calendar 2026–27</div><div class="meta">Updated Jul 2026</div></div><div class="dl">Download ↓</div></div>
+    </div>
+    <div class="portal-cta">
+      <div class="portal-card" id="portalLocked">
+        <div><h4>Sign in required</h4><p>Sign in to unlock Attendance and Results portals.</p></div>
+        <button class="btn btn-primary" id="portalSignInBtn" style="padding:9px 14px; font-size:0.78rem;">Sign In</button>
+      </div>
+      <div class="portal-card" id="portalUnlocked" style="display:none;">
+        <div><h4 id="portalWelcome">Welcome back</h4><p>Attendance & Results portals are unlocked.</p></div>
+        <button class="btn btn-ghost" id="portalSignOutBtn" style="padding:9px 14px; font-size:0.78rem;">Sign Out</button>
+      </div>
+      <div class="portal-card"><div><h4>Attendance Portal</h4><p>Sign in with your register number for live percentage.</p></div><span style="color:var(--wheat-2)">→</span></div>
+      <div class="portal-card"><div><h4>Results Portal</h4><p>Check published semester results.</p></div><span style="color:var(--wheat-2)">→</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="eyebrow">Research</div>
+    <h2>Research that starts in the lab and ends on the farm.</h2>
+    <div class="research-timeline">
+      <div class="res-item"><div class="yr">2026</div><h4>Low-cost IoT soil-moisture sensing for smallholder drip irrigation</h4><p>S. Karthikeyan, R. Meenakshi — Journal of Agricultural Engineering (in press)</p></div>
+      <div class="res-item"><div class="yr">2025</div><h4>Performance evaluation of a solar-hybrid water pump for marginal farms</h4><p>P. Vignesh et al. — Renewable Energy in Agriculture Conference</p></div>
+      <div class="res-item"><div class="yr">2025</div><h4>Patent: Modular fluidised-bed dryer attachment for paddy</h4><p>A. Janani — Indian Patent Office, application filed</p></div>
+      <div class="res-item"><div class="yr">2024</div><h4>Watershed-scale infiltration mapping in Erode district</h4><p>R. Meenakshi — funded by State Agricultural Research Board</p></div>
+    </div>
+    <div class="innov-grid">
+      <div class="innov-card"><div class="innov-badge">Prototype</div><h4>Solar-powered seed drill</h4><p>Final-year project team; reduces manual sowing time by 40% on small plots.</p></div>
+      <div class="innov-card"><div class="innov-badge">Prototype</div><h4>App-based crop advisory tool</h4><p>Tamil-language advisory app combining weather data with local cropping calendars.</p></div>
+      <div class="innov-card"><div class="innov-badge">Award</div><h4>Low-cost coconut de-husking rig</h4><p>Runner-up, State Student Innovation Challenge 2025.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="placement">
+  <div class="wrap">
+    <div class="eyebrow">Placement</div>
+    <h2>From the lab bench to the industry floor.</h2>
+    <div class="place-stats">
+      <div class="stat"><div class="num">92%</div><div class="lbl">Placement rate</div></div>
+      <div class="stat"><div class="num">₹9L</div><div class="lbl">Highest package</div></div>
+      <div class="stat"><div class="num">14</div><div class="lbl">Recruiting companies</div></div>
+      <div class="stat"><div class="num">4.2L</div><div class="lbl">Average package</div></div>
+    </div>
+    <div class="recruiters">
+      <span class="recruiter">Mahindra Agri</span><span class="recruiter">TAFE</span><span class="recruiter">Escorts Kubota</span>
+      <span class="recruiter">DeHaat</span><span class="recruiter">Ninjacart</span><span class="recruiter">Jain Irrigation</span><span class="recruiter">Rivulis</span>
+    </div>
+    <div class="quote-scroller">
+      <div class="quote-card"><p>"The precision farming lab work is exactly what came up in my interview — I could speak to real sensor projects, not just theory."</p><div class="who">Karthik R. · Batch 2025, Agri-Tech Associate</div></div>
+      <div class="quote-card"><p>"Faculty pushed us to publish our final-year project. That paper became the strongest line on my resume."</p><div class="who">Divya S. · Batch 2025, M.Tech Scholar</div></div>
+      <div class="quote-card"><p>"I started a small farm-equipment rental venture using what I learned in the Farm Machinery Lab."</p><div class="who">Manikandan P. · Founder, AgriRent</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="eyebrow">Gallery</div>
+    <h2>Life in the department, in pictures.</h2>
+    <div class="gal-filter">
+      <button class="tab-btn active">All</button>
+      <button class="tab-btn">Labs</button>
+      <button class="tab-btn">Events</button>
+      <button class="tab-btn">Field visits</button>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-tile">Farm Machinery Lab</div>
+      <div class="gal-tile">Agri-Tech Symposium</div>
+      <div class="gal-tile">Watershed Field Survey</div>
+      <div class="gal-tile">Precision Farming Lab</div>
+      <div class="gal-tile">Graduation Day</div>
+      <div class="gal-tile">Farmer Training Programme</div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="eyebrow">News & events</div>
+    <h2>Notices, seminars, and what's next.</h2>
+    <div class="notice-list" id="noticeList">
+      <div class="notice-row"><div class="date-block"><div class="d">28</div><div class="m">Jul</div></div><div><h4>Semester V internal assessment schedule released</h4><p>Check Student Corner → Timetable for exact dates and hall allotments.</p><div class="notice-tag">Notice</div></div></div>
+      <div class="notice-row"><div class="date-block"><div class="d">15</div><div class="m">Aug</div></div><div><h4>Guest lecture: Precision Agriculture in Smallholder Systems</h4><p>Industry expert session on GNSS-guided farming, open to all semesters.</p><div class="notice-tag">Seminar</div></div></div>
+      <div class="notice-row"><div class="date-block"><div class="d">02</div><div class="m">Sep</div></div><div><h4>Department placement drive — TAFE & Mahindra Agri</h4><p>Pre-placement talk followed by on-campus interviews for final-year students.</p><div class="notice-tag">Placement</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>Come see the labs for yourself.</h2>
+    <form id="contactForm">
+      <div class="form-field"><label>Full name</label><input type="text" id="cfName" placeholder="Your name" required></div>
+      <div class="form-field"><label>Email</label><input type="email" id="cfEmail" placeholder="you@example.com" required></div>
+      <div class="form-field"><label>Subject</label><input type="text" id="cfSubject" placeholder="How can we help?"></div>
+      <div class="form-field"><label>Message</label><textarea id="cfMessage" placeholder="Write your message..." required></textarea></div>
+      <button class="btn btn-primary" id="cfSubmit" type="submit" style="width:100%; margin-top:18px; padding:14px;">Send message</button>
+      <div class="form-status" id="cfStatus"></div>
+    </form>
+    <div class="contact-info">
+      <div class="row"><div><div class="label">Address</div><div class="val">Dept. of Agricultural Engineering, RVS Institute of Technology, Coimbatore, Tamil Nadu</div></div></div>
+      <div class="row"><div><div class="label">Email</div><div class="val">agriengg@rvsit.ac.in</div></div></div>
+      <div class="row"><div><div class="label">Phone</div><div class="val">+91 422 200 0000</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <div class="brand" style="margin-bottom:12px;"><div class="brand-mark">R</div><div class="brand-text"><div class="t1">Dept. of Agricultural Engineering</div></div></div>
+      <p style="font-size:0.82rem; color:var(--cream-dim); line-height:1.5; max-width:38ch;">RVS Institute of Technology, Coimbatore. Engineering sustainable, mechanised agriculture for Tamil Nadu and beyond.</p>
+    </div>
+    <div><h5>Explore</h5><a href="#about">About</a><a href="#faculty">Faculty</a><a href="#labs">Laboratories</a><a href="#research">Research</a></div>
+    <div><h5>Students</h5><a href="#student">Syllabus & Notes</a><a href="#student">Timetable</a><a href="#">Attendance Portal</a><a href="#">Results Portal</a></div>
+    <div><h5>Connect</h5><a href="#contact">Contact Us</a><a href="#news">Notices</a><a href="#placement">Placement</a><a href="#gallery">Gallery</a></div>
+  </div>
+  <div class="wrap bottom">© 2026 Department of Agricultural Engineering, RVS Institute of Technology. Built with care for the field & the classroom.</div>
+</footer>
+
+<div class="fab-stack">
+  <button class="fab fab-wa" title="WhatsApp">📞</button>
+  <button class="fab fab-chat" title="Chat">💬</button>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAnalytics, isSupported as analyticsSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+  import {
+    getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+    signInWithEmailAndPassword, signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, collection, addDoc, serverTimestamp,
+    query, orderBy, limit, getDocs
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCZAYy7rCFXAiQSs6YvbhWXRCm-8N-8Q7Q",
+    authDomain: "pranesh-2b3b6.firebaseapp.com",
+    databaseURL: "https://pranesh-2b3b6-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "pranesh-2b3b6",
+    storageBucket: "pranesh-2b3b6.firebasestorage.app",
+    messagingSenderId: "935424148444",
+    appId: "1:935424148444:web:d49b48016bfe34afd18519",
+    measurementId: "G-2T9081GMBK"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  analyticsSupported().then(ok => { if (ok) { try { getAnalytics(app); } catch (e) {} } });
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.__fb = {
+    auth, db, onAuthStateChanged, createUserWithEmailAndPassword,
+    signInWithEmailAndPassword, signOut, collection, addDoc,
+    serverTimestamp, query, orderBy, limit, getDocs
+  };
+  window.dispatchEvent(new Event('fb-ready'));
+</script>
+
+<script>
+  // ---- helper: wait for the Firebase module script above to finish loading ----
+  function fb(){
+    return new Promise(resolve=>{
+      if (window.__fb) return resolve(window.__fb);
+      window.addEventListener('fb-ready', () => resolve(window.__fb), { once:true });
+    });
+  }
+
+  const menuToggle = document.getElementById('menuToggle');
+  const drawer = document.getElementById('drawer');
+  const scrim = document.getElementById('scrim');
+  const drawerClose = document.getElementById('drawerClose');
+  function openDrawer(){ drawer.classList.add('open'); scrim.classList.add('open'); }
+  function closeDrawer(){ drawer.classList.remove('open'); scrim.classList.remove('open'); }
+  menuToggle.addEventListener('click', openDrawer);
+  drawerClose.addEventListener('click', closeDrawer);
+  scrim.addEventListener('click', closeDrawer);
+  document.querySelectorAll('.drawer a').forEach(a => a.addEventListener('click', closeDrawer));
+
+  // student corner tabs
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', function(){
+      const parent = this.closest('.tabs');
+      if(!parent) return;
+      parent.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      this.classList.add('active');
+      const tab = this.dataset.tab;
+      if(!tab) return;
+      document.querySelectorAll('.doc-list').forEach(d=>d.classList.remove('active'));
+      const target = document.getElementById(tab);
+      if(target) target.classList.add('active');
+    });
+  });
+
+  // ================= AUTH MODAL =================
+  const authScrim = document.getElementById('authScrim');
+  const authBtn = document.getElementById('authBtn');
+  const authBtnDrawer = document.getElementById('authBtnDrawer');
+  const authClose = document.getElementById('authClose');
+  const authTitle = document.getElementById('authTitle');
+  const authEmail = document.getElementById('authEmail');
+  const authPassword = document.getElementById('authPassword');
+  const authError = document.getElementById('authError');
+  const authSubmit = document.getElementById('authSubmit');
+  const authModeToggle = document.getElementById('authModeToggle');
+  const authSwitch = document.getElementById('authSwitch');
+  const authSignOutBtn = document.getElementById('authSignOut');
+  const portalLocked = document.getElementById('portalLocked');
+  const portalUnlocked = document.getElementById('portalUnlocked');
+  const portalWelcome = document.getElementById('portalWelcome');
+
+  let authMode = 'signin'; // or 'signup'
+
+  function openAuth(){ authError.textContent = ''; authScrim.classList.add('open'); }
+  function closeAuth(){ authScrim.classList.remove('open'); }
+
+  authBtn && authBtn.addEventListener('click', () => {
+    if (authBtn.dataset.signedIn === 'true') { doSignOut(); } else { openAuth(); }
+  });
+  authBtnDrawer && authBtnDrawer.addEventListener('click', () => { closeDrawer(); openAuth(); });
+  document.getElementById('portalSignInBtn') && document.getElementById('portalSignInBtn').addEventListener('click', openAuth);
+  authClose.addEventListener('click', closeAuth);
+  authScrim.addEventListener('click', (e) => { if (e.target === authScrim) closeAuth(); });
+
+  authModeToggle.addEventListener('click', () => {
+    authMode = authMode === 'signin' ? 'signup' : 'signin';
+    authTitle.textContent = authMode === 'signin' ? 'Student Sign In' : 'Create Student Account';
+    authSubmit.textContent = authMode === 'signin' ? 'Sign in' : 'Create account';
+    authSwitch.innerHTML = authMode === 'signin'
+      ? 'New here? <button id="authModeToggle2">Create an account</button>'
+      : 'Already have an account? <button id="authModeToggle2">Sign in</button>';
+    document.getElementById('authModeToggle2').addEventListener('click', () => authModeToggle.dispatchEvent(new Event('click')));
+  });
+
+  authSubmit.addEventListener('click', async () => {
+    authError.textContent = '';
+    const email = authEmail.value.trim();
+    const pw = authPassword.value;
+    if (!email || !pw) { authError.textContent = 'Enter both email and password.'; return; }
+    authSubmit.disabled = true;
+    const orig = authSubmit.textContent;
+    authSubmit.textContent = 'Please wait…';
+    try {
+      const { auth, createUserWithEmailAndPassword, signInWithEmailAndPassword } = await fb();
+      if (authMode === 'signup') {
+        await createUserWithEmailAndPassword(auth, email, pw);
+      } else {
+        await signInWithEmailAndPassword(auth, email, pw);
+      }
+      closeAuth();
+      authEmail.value = ''; authPassword.value = '';
+    } catch (err) {
+      authError.textContent = (err && err.message) ? err.message.replace('Firebase: ', '') : 'Something went wrong.';
+    } finally {
+      authSubmit.disabled = false;
+      authSubmit.textContent = orig;
+    }
+  });
+
+  async function doSignOut(){
+    const { auth, signOut } = await fb();
+    await signOut(auth);
+  }
+  authSignOutBtn.addEventListener('click', doSignOut);
+  document.getElementById('portalSignOutBtn').addEventListener('click', doSignOut);
+
+  fb().then(({ auth, onAuthStateChanged }) => {
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authBtn.textContent = 'Sign Out';
+        authBtn.dataset.signedIn = 'true';
+        authSignOutBtn.style.display = 'block';
+        portalLocked.style.display = 'none';
+        portalUnlocked.style.display = 'flex';
+        portalWelcome.textContent = 'Signed in as ' + user.email;
+      } else {
+        authBtn.textContent = 'Sign In';
+        authBtn.dataset.signedIn = 'false';
+        authSignOutBtn.style.display = 'none';
+        portalLocked.style.display = 'flex';
+        portalUnlocked.style.display = 'none';
+      }
+    });
+  });
+
+  // ================= CONTACT FORM =================
+  const contactForm = document.getElementById('contactForm');
+  const cfStatus = document.getElementById('cfStatus');
+  const cfSubmit = document.getElementById('cfSubmit');
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    cfStatus.className = 'form-status';
+    cfStatus.textContent = '';
+    const name = document.getElementById('cfName').value.trim();
+    const email = document.getElementById('cfEmail').value.trim();
+    const subject = document.getElementById('cfSubject').value.trim();
+    const message = document.getElementById('cfMessage').value.trim();
+    if (!name || !email || !message) {
+      cfStatus.textContent = 'Please fill in your name, email, and message.';
+      cfStatus.className = 'form-status err';
+      return;
+    }
+    cfSubmit.disabled = true;
+    const origText = cfSubmit.textContent;
+    cfSubmit.textContent = 'Sending…';
+    try {
+      const { db, collection, addDoc, serverTimestamp } = await fb();
+      await addDoc(collection(db, 'messages'), {
+        name, email, subject, message, createdAt: serverTimestamp()
+      });
+      cfStatus.textContent = 'Message sent — we\'ll get back to you soon.';
+      cfStatus.className = 'form-status ok';
+      contactForm.reset();
+    } catch (err) {
+      cfStatus.textContent = 'Could not send right now. Please try again.';
+      cfStatus.className = 'form-status err';
+    } finally {
+      cfSubmit.disabled = false;
+      cfSubmit.textContent = origText;
+    }
+  });
+
+  // ================= NOTICES FROM FIRESTORE =================
+  const noticeList = document.getElementById('noticeList');
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  fb().then(async ({ db, collection, query, orderBy, limit, getDocs }) => {
+    try {
+      const q = query(collection(db, 'notices'), orderBy('date', 'desc'), limit(6));
+      const snap = await getDocs(q);
+      if (!snap.empty) {
+        noticeList.innerHTML = '';
+        snap.forEach(docSnap => {
+          const n = docSnap.data();
+          const d = n.date && n.date.toDate ? n.date.toDate() : new Date();
+          const row = document.createElement('div');
+          row.className = 'notice-row';
+          row.innerHTML = `
+            <div class="date-block"><div class="d">${d.getDate()}</div><div class="m">${MONTHS[d.getMonth()]}</div></div>
+            <div>
+              <h4>${(n.title || 'Untitled notice')}</h4>
+              <p>${(n.description || '')}</p>
+              <div class="notice-tag">${(n.tag || 'Notice')}</div>
+            </div>`;
+          noticeList.appendChild(row);
+        });
+      }
+      // if snap is empty, the static fallback notices already in the HTML remain visible
+    } catch (err) {
+      // network/rules issue — keep static fallback notices
+      console.warn('Notices could not be loaded from Firestore, showing defaults.', err);
+    }
+  });
+</script>
+
+</body>
+</html>
